@@ -1,0 +1,375 @@
+<!--
+Local Business Starter Template
+Features:
+- Single-page HTML template using Bootstrap 5
+- Hero, About, Services, Testimonials, Booking form, Footer
+- Contact modal with map placeholder
+- Easy to customize: change business name, colors, images, and services
+
+How to use:
+1. Download this file as `index.html` and put it inside a folder `site/` along with an `images/` folder for your photos.
+2. Edit the text (search for BUSINESS_NAME, PHONE_NUMBER, ADDRESS, EMAIL).
+3. Replace images in the images/ folder and update src attributes.
+4. Upload to Netlify/GitHub Pages for a free live demo link.
+
+License: You can sell this template as-is or customize it before selling.
+-->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BUSINESS_NAME — Local Business Website</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+      :root{
+        --brand:#0d6efd; /* change this to modify accent color */
+        --dark:#1f2937;
+        --muted:#6b7280;
+      }
+      html,body{font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+      .hero{background: linear-gradient(90deg, rgba(13,110,253,0.06), rgba(13,110,253,0.02)); padding: 80px 0;}
+      .brand{color:var(--brand); font-weight:700}
+      .service-card{transition: transform .18s ease, box-shadow .18s ease}
+      .service-card:hover{transform: translateY(-6px); box-shadow:0 10px 25px rgba(15,15,15,0.06)}
+      .testimonial{background:#fff; border-radius:12px; padding:20px; box-shadow:0 6px 18px rgba(15,15,15,0.06)}
+      footer{background:#0b1220; color:#e6eef8}
+      .btn-accent{background:var(--brand); border:none}
+      .form-card{background:#fbfdff; border-radius:12px; padding:18px; box-shadow:0 8px 30px rgba(15,15,15,0.05)}
+      .quick-info a{color:#fff; text-decoration:none}
+      /* Responsive tweaks */
+      @media (max-width:767px){.hero{padding:40px 0}}
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <rect width="24" height="24" rx="6" fill="var(--brand)"></rect>
+            <path d="M7 12h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M7 8h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.9"></path>
+          </svg>
+          <span class="ms-1 fw-bold">BUSINESS_NAME</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navmenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item ms-2 d-none d-lg-inline"><a class="btn btn-accent text-white" href="#contact">Book Now</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-6">
+            <h1 class="display-5 fw-bold">Fast. Reliable. Local.</h1>
+            <p class="lead text-muted">BUSINESS_NAME provides top-notch services in your area. Professional team, affordable rates, same-day appointments.</p>
+
+            <div class="d-flex gap-2 flex-wrap">
+              <a class="btn btn-accent btn-lg text-white" href="#contact">Book Appointment</a>
+              <a class="btn btn-outline-secondary btn-lg" href="#services">Our Services</a>
+            </div>
+
+            <div class="mt-4">
+              <small class="text-muted">Call us: <a href="tel:PHONE_NUMBER" class="text-decoration-none">PHONE_NUMBER</a></small>
+            </div>
+          </div>
+
+          <div class="col-lg-6 text-center">
+            <div class="card p-3" style="border-radius:16px; box-shadow:0 12px 30px rgba(18,18,18,0.06)">
+              <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="BUSINESS" class="img-fluid rounded">
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h2 class="fw-bold">About <span class="brand">BUSINESS_NAME</span></h2>
+            <p class="text-muted">We are a local team of experts delivering high-quality work with a focus on customer satisfaction. With X years of experience, we handle everything from A to Z so you don’t have to worry.</p>
+
+            <ul class="list-unstyled text-muted">
+              <li>✔ Professional & licensed staff</li>
+              <li>✔ Same-day service options</li>
+              <li>✔ Transparent pricing</li>
+            </ul>
+
+            <a class="btn btn-outline-primary" href="#contact">Get a Quote</a>
+          </div>
+
+          <div class="col-lg-6 text-center">
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="About" class="img-fluid rounded">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-5 bg-light">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="fw-bold mb-0">Our Services</h3>
+          <p class="text-muted mb-0">High-quality services tailored for you</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 service-card h-100 rounded-4 bg-white">
+              <h5 class="fw-bold">Service One</h5>
+              <p class="text-muted small">Short description of this service and why clients love it.</p>
+              <p class="mb-0"><strong>From $XX</strong></p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 service-card h-100 rounded-4 bg-white">
+              <h5 class="fw-bold">Service Two</h5>
+              <p class="text-muted small">Short description that highlights speed and reliability.</p>
+              <p class="mb-0"><strong>From $XX</strong></p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="p-4 service-card h-100 rounded-4 bg-white">
+              <h5 class="fw-bold">Service Three</h5>
+              <p class="text-muted small">Add a clear benefit or outcome for the customer.</p>
+              <p class="mb-0"><strong>From $XX</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="#contact" class="btn btn-outline-secondary">See All Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="fw-bold mb-0">What Customers Say</h3>
+          <p class="text-muted mb-0">Real reviews from real customers</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial">
+              <p class="mb-2">"Excellent service — quick and professional. Highly recommended!"</p>
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" class="rounded-circle" width="44" height="44" alt="client">
+                <div>
+                  <div class="fw-bold">Amaka O.</div>
+                  <div class="small text-muted">Lagos</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="testimonial">
+              <p class="mb-2">"Friendly staff and great prices. Will use again."</p>
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://images.unsplash.com/photo-1545996124-1f1df3a1b3b2?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" class="rounded-circle" width="44" height="44" alt="client">
+                <div>
+                  <div class="fw-bold">Tunde J.</div>
+                  <div class="small text-muted">Abuja</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="testimonial">
+              <p class="mb-2">"Fixed the problem fast and the team was courteous."</p>
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" class="rounded-circle" width="44" height="44" alt="client">
+                <div>
+                  <div class="fw-bold">Chi M.</div>
+                  <div class="small text-muted">Port Harcourt</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING / CONTACT -->
+    <section id="contact" class="py-5 bg-light">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 class="fw-bold">Book an Appointment</h3>
+            <p class="text-muted">Fill the form and we will confirm the appointment by phone.</p>
+
+            <div class="form-card">
+              <!-- NOTE: form is non-functional (static). Buyers can hook it to email, PHP endpoint, or Google Forms -->
+              <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="mb-3">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="name" placeholder="Your full name" required>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="0812..." required>
+                  </div>
+
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="email@example.com">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Preferred Date</label>
+                    <input type="date" class="form-control" id="date">
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Preferred Time</label>
+                    <input type="time" class="form-control" id="time">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" id="message" rows="3" placeholder="Any notes..."></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-accent text-white">Send Booking</button>
+                  <button type="button" class="btn btn-outline-secondary" onclick="demoSms()">Send via WhatsApp</button>
+                </div>
+
+                <div id="bookingAlert" class="mt-3" style="display:none"></div>
+              </form>
+
+              <script>
+                function handleBooking(e){
+                  e.preventDefault();
+                  // simple demo behaviour: open mailto with the details (easy for buyers to keep)
+                  const name=document.getElementById('name').value;
+                  const phone=document.getElementById('phone').value;
+                  const email=document.getElementById('email').value;
+                  const date=document.getElementById('date').value;
+                  const time=document.getElementById('time').value;
+                  const message=document.getElementById('message').value;
+                  const subject=encodeURIComponent('New booking from '+name);
+                  const body=encodeURIComponent('Name: '+name+'\nPhone: '+phone+'\nEmail: '+email+'\nDate: '+date+'\nTime: '+time+'\nMessage: '+message);
+                  window.location.href = 'mailto:EMAIL?subject='+subject+'&body='+body; // replace EMAIL with business email
+                }
+                function demoSms(){
+                  const phone=document.getElementById('phone').value||'';
+                  const name=document.getElementById('name').value||'Client';
+                  const text=encodeURIComponent('Hi, this is '+name+' I would like to book an appointment.');
+                  window.open('https://wa.me/PHONE_NUMBER?text='+text,'_blank'); // replace PHONE_NUMBER
+                }
+              </script>
+            </div>
+
+          </div>
+
+          <div class="col-lg-6">
+            <h3 class="fw-bold">Contact & Location</h3>
+            <p class="text-muted">Reach us at:</p>
+
+            <div class="mb-3">
+              <p class="mb-1"><strong>Address</strong></p>
+              <p class="text-muted">ADDRESS_LINE, City</p>
+
+              <p class="mb-1"><strong>Phone</strong></p>
+              <p><a href="tel:PHONE_NUMBER" class="text-decoration-none">PHONE_NUMBER</a></p>
+
+              <p class="mb-1"><strong>Email</strong></p>
+              <p><a href="mailto:EMAIL" class="text-decoration-none">EMAIL</a></p>
+            </div>
+
+            <div class="ratio ratio-16x9">
+              <!-- Map placeholder: replace src with Google Maps embed after purchase -->
+              <iframe src="https://maps.google.com/maps?q=lagos&t=&z=13&ie=UTF8&iwloc=&output=embed" style="border:0; border-radius:8px;" allowfullscreen loading="lazy"></iframe>
+            </div>
+
+            <div class="mt-3 small text-muted">Open hours: Mon - Sat, 8:00 AM - 6:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="py-4 text-white" style="background:linear-gradient(90deg,var(--brand),#3b82f6)">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div>
+          <h5 class="mb-0 fw-bold">Ready to grow your business?</h5>
+          <small class="d-block">Get a custom website and start receiving bookings today.</small>
+        </div>
+        <div>
+          <a href="#contact" class="btn btn-light">Book a Setup</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <h5 class="fw-bold">BUSINESS_NAME</h5>
+            <p class="text-muted">Reliable local services — fast response & friendly staff.</p>
+            <div class="quick-info">
+              <a href="tel:PHONE_NUMBER">PHONE_NUMBER</a> • <a href="mailto:EMAIL">EMAIL</a>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <h6 class="fw-bold">Quick Links</h6>
+            <ul class="list-unstyled text-muted">
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-3 text-md-end">
+            <h6 class="fw-bold">Follow</h6>
+            <p class="small text-muted">@business_social</p>
+            <small class="text-muted">© <span id="year"></span> BUSINESS_NAME</small>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
